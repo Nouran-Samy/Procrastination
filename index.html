@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Procrastination Words: Study Practice</title>
+<meta name="claude:search" content="A vocabulary practice page for beginner English learners. It teaches 20 words from the BBC 6 Minute English episode about procrastination, with flashcards, a multiple-choice meaning quiz and a fill-in-the-gap typing game. Also called a word trainer or flashcard app.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{--bg:#eef4f4;--surface:#fff;--ink:#14282b;--muted:#566b6e;--accent:#0f5c63;--on-accent:#fff;--mark:#ffd84d;--good:#1b7a43;--good-bg:#dff3e6;--bad:#b3261e;--bad-bg:#fbe3e1;--line:#c5d6d7;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1a1c;--surface:#172528;--ink:#e6f0f0;--muted:#9bb3b5;--accent:#5cc4cc;--on-accent:#06191b;--mark:#d9b92e;--good:#6fdc9a;--good-bg:#17382a;--bad:#ff9a92;--bad-bg:#3d1f1d;--line:#2d4346}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1a1c;--surface:#172528;--ink:#e6f0f0;--muted:#9bb3b5;--accent:#5cc4cc;--on-accent:#06191b;--mark:#d9b92e;--good:#6fdc9a;--good-bg:#17382a;--bad:#ff9a92;--bad-bg:#3d1f1d;--line:#2d4346}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:18px;line-height:1.5}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;line-height:1.2;margin:8px 0 4px}
+.sub{color:var(--muted);margin:0 0 18px}
+nav{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:5px;margin-bottom:18px}
+nav button{flex:1;font:inherit;font-size:.95rem;padding:10px 6px;border:0;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer}
+nav button[aria-selected="true"]{background:var(--accent);color:var(--on-accent);font-weight:700}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 16px}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem}
+.card{display:block;width:100%;min-height:230px;text-align:center;font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:28px 20px;cursor:pointer}
+.card .w{font-size:2rem;font-weight:700;margin:20px 0 6px}
+.card .pos{color:var(--muted)}
+.card .d{font-size:1.25rem;margin:8px 0 14px}
+.card .e{color:var(--muted);font-style:italic}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 20px}
+.q{font-size:1.3rem;margin:0 0 16px}
+.blank{display:inline-block;min-width:4.5em;border-bottom:3px solid var(--accent);margin:0 2px}
+mark{background:var(--mark);color:inherit;padding:0 4px;border-radius:3px}
+.opts{display:grid;gap:10px}
+.opt,.btn{font:inherit;border-radius:10px;cursor:pointer;padding:12px 14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);text-align:left}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.good{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.opt.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.btn{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700;text-align:center}
+.btn.alt{background:var(--surface);color:var(--ink);border-color:var(--line);font-weight:400}
+.row{display:flex;gap:10px;margin-top:14px}
+.row .btn{flex:1}
+input{font:inherit;width:100%;padding:12px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px}
+.fb.good{background:var(--good-bg);color:var(--good)}
+.fb.bad{background:var(--bad-bg);color:var(--bad)}
+.hint{color:var(--muted);font-size:.9rem;margin:8px 0 0}
+.big{font-size:2.4rem;font-weight:700;margin:0}
+ul.miss{padding-left:20px;margin:8px 0 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Procrastination words</h1>
+<p class="sub">20 words from 6 Minute English. Pick a way to practise.</p>
+<nav role="tablist" aria-label="Practice modes">
+<button role="tab" data-m="cards">Flashcards</button>
+<button role="tab" data-m="quiz">Meaning quiz</button>
+<button role="tab" data-m="gap">Fill the gap</button>
+</nav>
+<div id="app" aria-live="polite"></div>
+</main>
+<script>
+const W=[
+{w:"procrastinate",p:"verb",d:"To not do something now. You do it later.",e:"I procrastinate when I have homework.",g:"I always ___ when I have homework.",a:["procrastinate"]},
+{w:"procrastinator",p:"noun",d:"A person who always does things late.",e:"Sam is a procrastinator.",g:"Sam never finishes early. She is a ___.",a:["procrastinator"]},
+{w:"procrastination",p:"noun",d:"The act of doing things late.",e:"Procrastination is a bad habit.",g:"___ is a bad habit.",a:["procrastination"]},
+{w:"deadline",p:"noun",d:"The last day or time to finish something.",e:"My deadline is Friday.",g:"My ___ is Friday. I must finish before then.",a:["deadline"]},
+{w:"delay",p:"verb",d:"To do something later than planned.",e:"The rain will delay the bus.",g:"The rain will ___ the bus.",a:["delay"]},
+{w:"stressed",p:"adjective",d:"Worried and tired because you have too much to do.",e:"I feel stressed before exams.",g:"I feel ___ before exams.",a:["stressed"]},
+{w:"anxious",p:"adjective",d:"Worried and afraid about something.",e:"She is anxious about the test.",g:"She is ___ about the test.",a:["anxious"]},
+{w:"under pressure",p:"phrase",d:"Feeling that you must do a lot, very fast.",e:"I work better under pressure.",g:"I work better ___.",a:["under pressure"]},
+{w:"impulsive",p:"adjective",d:"Doing things fast, without thinking first.",e:"He is impulsive and buys things quickly.",g:"He is ___. He buys things without thinking.",a:["impulsive"]},
+{w:"gratification",p:"noun",d:"A good feeling when you get what you want.",e:"Eating cake gives me gratification.",g:"Eating cake gives me a moment of ___.",a:["gratification"]},
+{w:"oodles",p:"noun (informal)",d:"A lot of something.",e:"We have oodles of time.",g:"We have ___ of time. Let’s relax!",a:["oodles"]},
+{w:"without a shadow of a doubt",p:"phrase",d:"100% sure.",e:"She is the best, without a shadow of a doubt.",g:"She is the best singer, ___.",a:["without a shadow of a doubt"]},
+{w:"ancestors",p:"noun",d:"People in your family from a long time ago.",e:"Our ancestors lived in caves.",g:"Our ___ lived in caves long ago.",a:["ancestors"]},
+{w:"workload",p:"noun",d:"The amount of work you have.",e:"I have a big workload this week.",g:"I have a big ___ this week.",a:["workload"]},
+{w:"threatened",p:"adjective",d:"Feeling that something bad can happen to you.",e:"I feel threatened by so much work.",g:"I feel ___ by so much work.",a:["threatened"]},
+{w:"distracted",p:"adjective",d:"Not able to think about one thing because something else takes your attention.",e:"I am distracted by my phone.",g:"I can’t study. I am ___ by my phone.",a:["distracted"]},
+{w:"consequences",p:"noun",d:"What happens after you do something.",e:"If you are late, you will see the consequences.",g:"If you are late, you will see the ___.",a:["consequences"]},
+{w:"serenity",p:"noun",d:"A very calm and quiet feeling.",e:"I feel serenity by the sea.",g:"I feel ___ by the quiet sea.",a:["serenity"]},
+{w:"forgive",p:"verb",d:"To stop being angry with someone, or with yourself.",e:"Please forgive me. I am sorry.",g:"Please ___ me. I am sorry.",a:["forgive"]},
+{w:"interfere with",p:"phrase",d:"To get in the way of something.",e:"Noise can interfere with my sleep.",g:"Noise can ___ my sleep.",a:["interfere with"]}
+];
+const $=s=>document.querySelector(s);
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLowerCase().trim().replace(/\s+/g," ");
+let mode="cards",S={};
+
+function start(m){
+  mode=m;const q=sh(W.map((_,i)=>i));
+  S=m==="cards"?{q,flip:false,total:q.length}:{q,i:0,score:0,done:false,miss:[],ans:null,val:""};
+  if(m==="quiz")mkOpts();
+  render();
+}
+function mkOpts(){
+  const c=S.q[S.i];
+  S.opts=sh([c,...sh(W.map((_,i)=>i).filter(i=>i!==c)).slice(0,3)]);
+}
+function render(){
+  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.m===mode));
+  $("#app").innerHTML=mode==="cards"?cards():(S.done?end():mode==="quiz"?quiz():gap());
+  const inp=$("#ans");if(inp&&S.ans===null)inp.focus();
+}
+function prog(n,t){return `<div class="meta"><span>${n}</span><span>${t}</span></div><div class="bar"><i style="width:${Math.round(parseFloat(n)/parseFloat(t)*100)||0}%"></i></div>`}
+
+function cards(){
+  const known=S.total-S.q.length;
+  if(!S.q.length)return `<div class="panel" style="text-align:center"><p class="big">All done!</p><p>You know all ${S.total} words.</p><div class="row"><button class="btn" data-a="restart">Practise again</button></div></div>`;
+  const c=W[S.q[0]];
+  return `<div class="meta"><span>${known} of ${S.total} learned</span><span>${S.q.length} to go</span></div><div class="bar"><i style="width:${known/S.total*100}%"></i></div>
+  <button class="card" data-a="flip" aria-label="Flip card">${S.flip
+    ?`<div class="pos">${c.w}</div><p class="d">${c.d}</p><p class="e">${c.e}</p>`
+    :`<div class="w">${c.w}</div><div class="pos">${c.p}</div><p class="hint">Tap to see the meaning</p>`}</button>
+  ${S.flip?`<div class="row"><button class="btn alt" data-a="again">Still learning</button><button class="btn" data-a="know">I know it</button></div>`:""}`;
+}
+function quiz(){
+  const c=S.q[S.i],w=W[c];
+  return `<div class="meta"><span>Question ${S.i+1} of ${S.q.length}</span><span>Score: ${S.score}</span></div><div class="bar"><i style="width:${S.i/S.q.length*100}%"></i></div>
+  <div class="panel"><p class="q">Which word means: <mark>${w.d}</mark></p><div class="opts">${S.opts.map(i=>{
+    let k="";if(S.ans!==null){if(i===c)k=" good";else if(i===S.ans)k=" bad"}
+    return `<button class="opt${k}" data-a="pick" data-i="${i}" ${S.ans!==null?"disabled":""}>${W[i].w}</button>`}).join("")}</div>
+  ${S.ans!==null?`<div class="fb ${S.ans===c?"good":"bad"}">${S.ans===c?"Correct!":"Not quite. The answer is “"+w.w+"”."}<br><em>${w.e}</em></div><div class="row"><button class="btn" data-a="next">${S.i+1>=S.q.length?"See results":"Next question"}</button></div>`:""}</div>`;
+}
+function gap(){
+  const w=W[S.q[S.i]],ans=w.a[0];
+  const sent=S.ans?w.g.replace("___",`<mark>${ans}</mark>`):w.g.replace("___",'<span class="blank"></span>');
+  return `<div class="meta"><span>Question ${S.i+1} of ${S.q.length}</span><span>Score: ${S.score}</span></div><div class="bar"><i style="width:${S.i/S.q.length*100}%"></i></div>
+  <div class="panel"><p class="q">${sent}</p>
+  <p class="hint" style="margin:0 0 10px">Meaning: ${w.d}</p>
+  ${S.ans?`<div class="fb ${S.ans==="right"?"good":"bad"}">${S.ans==="right"?"Correct!":"The answer is “"+ans+"”."}</div><div class="row"><button class="btn" data-a="next">${S.i+1>=S.q.length?"See results":"Next question"}</button></div>`
+  :`<input id="ans" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the missing word" value="${S.val}" aria-label="Your answer">
+  <p class="hint">Starts with “${ans[0]}” · ${ans.length} letters</p>
+  <div class="row"><button class="btn alt" data-a="show">Show answer</button><button class="btn" data-a="check">Check</button></div>`}</div>`;
+}
+function end(){
+  const n=S.q.length;
+  return `<div class="panel" style="text-align:center"><p class="big">${S.score} / ${n}</p><p>${S.score===n?"Perfect score!":S.score>=n*0.7?"Good work. Review the words below.":"Keep going. Practice makes it easier."}</p></div>
+  ${S.miss.length?`<div class="panel" style="margin-top:12px"><strong>Words to review</strong><ul class="miss">${[...new Set(S.miss)].map(i=>`<li><strong>${W[i].w}</strong>: ${W[i].d}</li>`).join("")}</ul></div>`:""}
+  <div class="row"><button class="btn" data-a="restart">Practise again</button></div>`;
+}
+
+document.addEventListener("click",e=>{
+  const m=e.target.closest("nav button");if(m){start(m.dataset.m);return}
+  const b=e.target.closest("[data-a]");if(!b)return;
+  const a=b.dataset.a;
+  if(a==="restart")start(mode);
+  else if(a==="flip"){S.flip=!S.flip;render()}
+  else if(a==="know"){S.q.shift();S.flip=false;render()}
+  else if(a==="again"){S.q.push(S.q.shift());S.flip=false;render()}
+  else if(a==="pick"&&S.ans===null){const i=+b.dataset.i;S.ans=i;if(i===S.q[S.i])S.score++;else S.miss.push(S.q[S.i]);render()}
+  else if(a==="next"){S.i++;S.ans=null;S.val="";if(S.i>=S.q.length)S.done=true;else if(mode==="quiz")mkOpts();render()}
+  else if(a==="check")check();
+  else if(a==="show"){S.ans="wrong";S.miss.push(S.q[S.i]);render()}
+});
+function check(){
+  const el=$("#ans");if(!el||!norm(el.value))return;
+  const w=W[S.q[S.i]];
+  if(w.a.some(x=>norm(x)===norm(el.value))){S.ans="right";S.score++}
+  else{S.ans="wrong";S.miss.push(S.q[S.i])}
+  render();
+}
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="ans")check()});
+start("cards");
+</script>
+</body>
+</html>
